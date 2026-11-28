@@ -671,6 +671,42 @@ a:focus-visible {
   border: 0;
 }
 
+.pill-guide-section {
+  padding: 88px max(24px, calc((100vw - 1240px) / 2));
+  background: var(--color-background);
+}
+
+.pill-guide-frame {
+  display: block;
+  width: 100%;
+  height: min(82vh, 980px);
+  min-height: 620px;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-background);
+}
+
+.pill-guide-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--color-on-background);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 720px) {
+  .pill-guide-section {
+    padding: 64px 18px;
+  }
+
+  .pill-guide-frame {
+    height: 760px;
+    min-height: 0;
+    border-radius: 14px;
+  }
+}
+
 .resource-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

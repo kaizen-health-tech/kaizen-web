@@ -70,6 +70,8 @@ Kaizen's voice is a calm, competent care partner — think a good nurse, not a c
 
 Grouped React primitives (recreations of the app's `Base*` library). Namespace `window.KaizenHealthDesignSystem_869e5e`.
 
+Use the [record pill guide](pill-guide.html) for Health Records list, detail, picker, and Kai action styles in both themes.
+
 - **core/** — `Icon`
 - **actions/** — `Button`, `IconButton`, `LabelButton`, `FavoriteButton`, `FileActionButton`
 - **forms/** — `Input`, `Textarea`, `SearchBar`, `Checkbox`, `Radio`, `Switch`, `SegmentedControl`, `Chip`, `DatePicker`, `InputDropdown`, `DaySelector`, `Picker`

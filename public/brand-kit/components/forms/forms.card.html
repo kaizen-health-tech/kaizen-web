@@ -28,9 +28,9 @@ function Demo(){
   <SegmentedControl options={["Day","Week","Month"]} value={seg} onChange={setSeg}/>
   <div className="row"><span className="lbl">Chips</span>
    <Chip label="Cardiology" leftIcon="Heart"/>
-   <Chip label="Lab result" shape="rec" tone={{bg:'var(--cyan-100)',fg:'var(--cyan-400)'}}/>
-   <Chip label="Medication" tone={{bg:'var(--candy-pink-100)',fg:'var(--candy-pink-400)'}} leftIcon="Pill"/>
-   <Chip label="Dad" onClose={()=>{}}/>
+   <Chip label="This month" leftIcon="Calendar"/>
+   <Chip label="PDF" shape="rec" tone={{bg:'var(--color-surface-variant)',fg:'var(--color-on-surface)'}}/>
+   <Chip label="2026" onClose={()=>{}}/>
   </div>
  </>);}
 

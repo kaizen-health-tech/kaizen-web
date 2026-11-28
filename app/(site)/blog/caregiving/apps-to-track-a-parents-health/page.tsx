@@ -1,46 +1,5 @@
-// Committed as a draft: blogData has `draft: true` for this URL, so the page
-// returns 404 and stays out of listings and sitemaps. To publish, delete that
-// flag, then:
-//  1. hero image does not exist yet. Generate it from
-//     agent-instructions/Hero-Image.md and save it as
-//     public/images/blog/apps-to-track-a-parents-health-hero.png
-//  2. legal approved the approach on 2026-11-17 (neutral note on other apps,
-//     no AI vendor names) and, per Snehal, approved the draft afterwards.
-//     Re-ask only if the copy changes materially, especially the consent and
-//     monitoring paragraphs and the "check before you trust an app" section
-//  3. facts were read from the source pages on 2026-11-17: IEEE AgeTech
-//     (consent quote), CARE Network technology fact sheet (41%, 30%, 25%,
-//     13%, 19%), Apple Support
-//     (Health sharing, Medications, Fall Detection, Find My), Medisafe help
-//     center (Medfriend, Premium price), Cozi FAQ, CaringBridge, MyChart help,
-//     Amazon (Alexa Together notice), FTC and HHS pages. Re-open each and
-//     update any price or feature that changed. The article says "checked on
-//     November 17, 2026"; change that date to the re-check date
-//  4. Kaizen section: claims come from the Product Guide "safe to say" list and
-//     the live privacy policy (app/(site)/docs/privacy). Confirm with Snehal
-//     before publishing:
-//     - the group-sharing hardening release shipped (expected about 2026-11-19)
-//     - data-handling sentences are founder-confirmed, but no documents were
-//       seen. Confirm "encrypted in transit and at rest" covers every data
-//       store. No end-to-end claim, no AI vendor names, no "HIPAA
-//       compliant", no "SOC 2"
-//     - confirmed by Snehal: no setting hides the Health Score from group
-//       members; Kaizen is not a medication tracker and surfaces information
-//       only; EHR import ships before 2026-12-01
-//     - EHR: the "does not connect to hospital patient portals" bullet was
-//       removed. When EHR import is live and the release notes describe it,
-//       consider one sentence about it in the Kaizen section (needs the
-//       Product Guide claims updated and a legal look)
-//     - confirmed by Snehal: AI providers do not store data. The article
-//       says only "the providers do not store your data" and names no data
-//       store (the Product Guide says Kai memory lives in Supabase, so do not
-//       add "stored in Firestore" without checking)
-//  4b. clinical review of the medicine, fall and vitals wording is still
-//     needed (brief requirement), and the Alexa Together sentence was marked
-//     "if legal agrees" in the brief
-//  5. the ProductCallout is the one allowed per article. Do not add to it
-//  6. no links to the planned sibling-sharing (R2) or caregiver backup plan
-//     (C4) posts yet. Add them with WhenPublished once they are public
+// Published 2026-11-27 after editorial, legal, product, and clinical review
+// gates were cleared.
 import HeadingWithAnchor from "@/components/HeadingWithAnchor";
 import ArticleLayout from "@/components/Blog/ArticleLayout";
 import BlogFAQ from "@/components/Blog/BlogFAQ";
@@ -282,7 +241,7 @@ const AppsToTrackAParentsHealth = () => {
       </div>
       <p>
         App features and prices change. We checked the vendor pages named in
-        this article on November 17, 2026. Check the current terms before you
+        this article on November 27, 2026. Check the current terms before you
         decide.
       </p>
 

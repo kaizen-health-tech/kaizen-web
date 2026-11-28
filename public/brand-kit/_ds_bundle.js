@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"KaizenHealthDesignSystem_869e5e","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"FavoriteButton","sourcePath":"components/actions/FavoriteButton.jsx"},{"name":"FileActionButton","sourcePath":"components/actions/FileActionButton.jsx"},{"name":"IconButton","sourcePath":"components/actions/IconButton.jsx"},{"name":"LabelButton","sourcePath":"components/actions/LabelButton.jsx"},{"name":"ChatBubble","sourcePath":"components/ai/ChatBubble.jsx"},{"name":"ChatInput","sourcePath":"components/ai/ChatInput.jsx"},{"name":"MemoryChip","sourcePath":"components/ai/MemoryChip.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"Accordion","sourcePath":"components/data/Accordion.jsx"},{"name":"Avatar","sourcePath":"components/data/Avatar.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"Card","sourcePath":"components/data/Card.jsx"},{"name":"DocumentCard","sourcePath":"components/data/DocumentCard.jsx"},{"name":"GroupCard","sourcePath":"components/data/GroupCard.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"ListItem","sourcePath":"components/data/ListItem.jsx"},{"name":"NewsCard","sourcePath":"components/data/NewsCard.jsx"},{"name":"ProgressBar","sourcePath":"components/data/ProgressBar.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"BottomSheet","sourcePath":"components/feedback/BottomSheet.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Skeleton","sourcePath":"components/feedback/Skeleton.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Chip","sourcePath":"components/forms/Chip.jsx"},{"name":"DatePicker","sourcePath":"components/forms/DatePicker.jsx"},{"name":"DaySelector","sourcePath":"components/forms/DaySelector.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputDropdown","sourcePath":"components/forms/InputDropdown.jsx"},{"name":"Picker","sourcePath":"components/forms/Picker.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"SearchBar","sourcePath":"components/forms/SearchBar.jsx"},{"name":"SegmentedControl","sourcePath":"components/forms/SegmentedControl.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"GoBackButton","sourcePath":"components/navigation/GoBackButton.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopBar","sourcePath":"components/navigation/TopBar.jsx"}],"sourceHashes":{"assets/kaizen-icons.js":"829770b67dd7","components/actions/Button.jsx":"2279efec94e5","components/actions/FavoriteButton.jsx":"041b7ea15a4d","components/actions/FileActionButton.jsx":"4d6c279a2e90","components/actions/IconButton.jsx":"dfc5e496df3f","components/actions/LabelButton.jsx":"2e0896dba899","components/ai/ChatBubble.jsx":"e831bd4dcd43","components/ai/ChatInput.jsx":"c7b35e7d7cd8","components/ai/MemoryChip.jsx":"156253b40360","components/core/Icon.jsx":"75cbf116f8e8","components/data/Accordion.jsx":"b5e5a255eb21","components/data/Avatar.jsx":"1753f21b41ba","components/data/Badge.jsx":"330c05c938ed","components/data/Card.jsx":"e35f8433c27d","components/data/DocumentCard.jsx":"2ef57787a883","components/data/GroupCard.jsx":"8ad360ca3df6","components/data/LineChart.jsx":"531b20b8f5d4","components/data/ListItem.jsx":"7532bef264d2","components/data/NewsCard.jsx":"324d82a06b64","components/data/ProgressBar.jsx":"1b2b29e8373a","components/data/Tag.jsx":"7f83d6d4689d","components/feedback/Alert.jsx":"22da2bcae459","components/feedback/Banner.jsx":"2fa830007786","components/feedback/BottomSheet.jsx":"b898c183bc0a","components/feedback/Dialog.jsx":"2056c99aaea2","components/feedback/Skeleton.jsx":"06f671ad58ae","components/feedback/Spinner.jsx":"dd5b62c481e6","components/feedback/Toast.jsx":"287c5620edcd","components/forms/Checkbox.jsx":"c05b978eb459","components/forms/Chip.jsx":"d537dd6e05a5","components/forms/DatePicker.jsx":"1b937e7619dd","components/forms/DaySelector.jsx":"c96637248a50","components/forms/Input.jsx":"9a2959bf9eb3","components/forms/InputDropdown.jsx":"8be30a5672d4","components/forms/Picker.jsx":"6cba352d4317","components/forms/Radio.jsx":"2b8f3a93d7f8","components/forms/SearchBar.jsx":"2bf59435f06a","components/forms/SegmentedControl.jsx":"83dc7a6eaebe","components/forms/Switch.jsx":"69aed06e7706","components/forms/Textarea.jsx":"61ef2a4d5da0","components/navigation/GoBackButton.jsx":"6808f8b810c1","components/navigation/Pagination.jsx":"0769f69a94cb","components/navigation/TabBar.jsx":"de380c952f5e","components/navigation/Tabs.jsx":"cc9a7a96a696","components/navigation/TopBar.jsx":"b3bee00ffedf","ui_kits/mobile-app/screens.jsx":"b7f010c1432f"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"KaizenHealthDesignSystem_869e5e","components":[{"name":"Button","sourcePath":"components/actions/Button.jsx"},{"name":"FavoriteButton","sourcePath":"components/actions/FavoriteButton.jsx"},{"name":"FileActionButton","sourcePath":"components/actions/FileActionButton.jsx"},{"name":"IconButton","sourcePath":"components/actions/IconButton.jsx"},{"name":"LabelButton","sourcePath":"components/actions/LabelButton.jsx"},{"name":"ChatBubble","sourcePath":"components/ai/ChatBubble.jsx"},{"name":"ChatInput","sourcePath":"components/ai/ChatInput.jsx"},{"name":"MemoryChip","sourcePath":"components/ai/MemoryChip.jsx"},{"name":"Icon","sourcePath":"components/core/Icon.jsx"},{"name":"Accordion","sourcePath":"components/data/Accordion.jsx"},{"name":"Avatar","sourcePath":"components/data/Avatar.jsx"},{"name":"Badge","sourcePath":"components/data/Badge.jsx"},{"name":"Card","sourcePath":"components/data/Card.jsx"},{"name":"DocumentCard","sourcePath":"components/data/DocumentCard.jsx"},{"name":"GroupCard","sourcePath":"components/data/GroupCard.jsx"},{"name":"LineChart","sourcePath":"components/data/LineChart.jsx"},{"name":"ListItem","sourcePath":"components/data/ListItem.jsx"},{"name":"NewsCard","sourcePath":"components/data/NewsCard.jsx"},{"name":"ProgressBar","sourcePath":"components/data/ProgressBar.jsx"},{"name":"Tag","sourcePath":"components/data/Tag.jsx"},{"name":"Alert","sourcePath":"components/feedback/Alert.jsx"},{"name":"Banner","sourcePath":"components/feedback/Banner.jsx"},{"name":"BottomSheet","sourcePath":"components/feedback/BottomSheet.jsx"},{"name":"Dialog","sourcePath":"components/feedback/Dialog.jsx"},{"name":"Skeleton","sourcePath":"components/feedback/Skeleton.jsx"},{"name":"Spinner","sourcePath":"components/feedback/Spinner.jsx"},{"name":"Toast","sourcePath":"components/feedback/Toast.jsx"},{"name":"Checkbox","sourcePath":"components/forms/Checkbox.jsx"},{"name":"Chip","sourcePath":"components/forms/Chip.jsx"},{"name":"DatePicker","sourcePath":"components/forms/DatePicker.jsx"},{"name":"DaySelector","sourcePath":"components/forms/DaySelector.jsx"},{"name":"Input","sourcePath":"components/forms/Input.jsx"},{"name":"InputDropdown","sourcePath":"components/forms/InputDropdown.jsx"},{"name":"Picker","sourcePath":"components/forms/Picker.jsx"},{"name":"Radio","sourcePath":"components/forms/Radio.jsx"},{"name":"SearchBar","sourcePath":"components/forms/SearchBar.jsx"},{"name":"SegmentedControl","sourcePath":"components/forms/SegmentedControl.jsx"},{"name":"Switch","sourcePath":"components/forms/Switch.jsx"},{"name":"Textarea","sourcePath":"components/forms/Textarea.jsx"},{"name":"GoBackButton","sourcePath":"components/navigation/GoBackButton.jsx"},{"name":"Pagination","sourcePath":"components/navigation/Pagination.jsx"},{"name":"TabBar","sourcePath":"components/navigation/TabBar.jsx"},{"name":"Tabs","sourcePath":"components/navigation/Tabs.jsx"},{"name":"TopBar","sourcePath":"components/navigation/TopBar.jsx"}],"sourceHashes":{"assets/kaizen-icons.js":"829770b67dd7","components/actions/Button.jsx":"2279efec94e5","components/actions/FavoriteButton.jsx":"041b7ea15a4d","components/actions/FileActionButton.jsx":"4d6c279a2e90","components/actions/IconButton.jsx":"dfc5e496df3f","components/actions/LabelButton.jsx":"2e0896dba899","components/ai/ChatBubble.jsx":"e831bd4dcd43","components/ai/ChatInput.jsx":"c7b35e7d7cd8","components/ai/MemoryChip.jsx":"156253b40360","components/core/Icon.jsx":"75cbf116f8e8","components/data/Accordion.jsx":"b5e5a255eb21","components/data/Avatar.jsx":"1753f21b41ba","components/data/Badge.jsx":"330c05c938ed","components/data/Card.jsx":"e35f8433c27d","components/data/DocumentCard.jsx":"e59590e628c9","components/data/GroupCard.jsx":"8ad360ca3df6","components/data/LineChart.jsx":"531b20b8f5d4","components/data/ListItem.jsx":"7532bef264d2","components/data/NewsCard.jsx":"324d82a06b64","components/data/ProgressBar.jsx":"1b2b29e8373a","components/data/Tag.jsx":"7f83d6d4689d","components/feedback/Alert.jsx":"22da2bcae459","components/feedback/Banner.jsx":"2fa830007786","components/feedback/BottomSheet.jsx":"b898c183bc0a","components/feedback/Dialog.jsx":"2056c99aaea2","components/feedback/Skeleton.jsx":"06f671ad58ae","components/feedback/Spinner.jsx":"dd5b62c481e6","components/feedback/Toast.jsx":"287c5620edcd","components/forms/Checkbox.jsx":"c05b978eb459","components/forms/Chip.jsx":"d537dd6e05a5","components/forms/DatePicker.jsx":"1b937e7619dd","components/forms/DaySelector.jsx":"c96637248a50","components/forms/Input.jsx":"9a2959bf9eb3","components/forms/InputDropdown.jsx":"8be30a5672d4","components/forms/Picker.jsx":"6cba352d4317","components/forms/Radio.jsx":"2b8f3a93d7f8","components/forms/SearchBar.jsx":"2bf59435f06a","components/forms/SegmentedControl.jsx":"83dc7a6eaebe","components/forms/Switch.jsx":"69aed06e7706","components/forms/Textarea.jsx":"61ef2a4d5da0","components/navigation/GoBackButton.jsx":"6808f8b810c1","components/navigation/Pagination.jsx":"0769f69a94cb","components/navigation/TabBar.jsx":"de380c952f5e","components/navigation/Tabs.jsx":"cc9a7a96a696","components/navigation/TopBar.jsx":"b3bee00ffedf","ui_kits/mobile-app/screens.jsx":"b7f010c1432f"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -1428,23 +1428,23 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 /** DocumentCard — a saved document tile (maps to Document card). Type icon, title, meta, category tag. */
 const DTONE = {
   file: {
-    bg: "var(--cyan-100)",
-    fg: "var(--cyan-400)",
+    bg: "var(--candy-pink-100)",
+    fg: "var(--candy-pink-500)",
     icon: "FileText"
   },
   medication: {
-    bg: "var(--candy-pink-100)",
-    fg: "var(--candy-pink-400)",
+    bg: "var(--cyan-100)",
+    fg: "var(--cyan-500)",
     icon: "Pill"
   },
   note: {
     bg: "var(--yellow-100)",
-    fg: "var(--yellow-400)",
+    fg: "var(--yellow-500)",
     icon: "Bill"
   },
   event: {
-    bg: "var(--light-lilac)",
-    fg: "var(--violet)",
+    bg: "var(--heather-100)",
+    fg: "var(--heather-500)",
     icon: "Calendar"
   }
 };
@@ -1509,14 +1509,23 @@ function DocumentCard({
       color: "var(--color-text-muted)"
     }
   }, meta)), tag && /*#__PURE__*/React.createElement("span", {
-    className: "kz-label-xxs",
     style: {
-      padding: "3px 9px",
-      borderRadius: "var(--radius-pill)",
+      minHeight: 24,
+      maxWidth: "100%",
+      boxSizing: "border-box",
+      display: "inline-flex",
+      flexShrink: 1,
+      alignItems: "center",
+      padding: "3px 8px",
+      borderRadius: 6,
       background: t.bg,
       color: t.fg,
-      textTransform: "uppercase",
-      letterSpacing: ".5px"
+      fontSize: 12,
+      fontWeight: 600,
+      letterSpacing: ".2px",
+      overflowWrap: "anywhere",
+      textAlign: "center",
+      whiteSpace: "normal"
     }
   }, tag));
 }

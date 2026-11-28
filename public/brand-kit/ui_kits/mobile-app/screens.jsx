@@ -1,5 +1,5 @@
 function boot(){
-const { Icon, Button, IconButton, Card, ListItem, Avatar, Badge, Tag, Chip, SearchBar,
+const { Icon, Button, IconButton, Card, DocumentCard, ListItem, Avatar, Badge, Tag, Chip, SearchBar,
   Input, SegmentedControl, ProgressBar, Banner, Toast, TabBar, TopBar, ChatBubble, MemoryChip,
   Switch } = window.KaizenHealthDesignSystem_869e5e;
 
@@ -161,11 +161,11 @@ function Kai() {
 
 /* ---------- RECORDS ---------- */
 const DOCS = [
-  { icon: "FileText", tone: { bg: "var(--cyan-100)", fg: "var(--cyan-400)" }, title: "Lipid panel — LabCorp", sub: "Mar 10 · PDF", tag: "Lab result", tone2: "info" },
-  { icon: "Pill", tone: { bg: "var(--candy-pink-100)", fg: "var(--candy-pink-400)" }, title: "Lisinopril 10mg", sub: "Active · morning", tag: "Medication" },
-  { icon: "Bill", tone: { bg: "var(--yellow-100)", fg: "var(--yellow-400)" }, title: "Visit summary — Cardiology", sub: "Feb 28 · Note" },
-  { icon: "Calendar", tone: { bg: "var(--light-lilac)", fg: "var(--violet)" }, title: "Annual physical", sub: "Apr 2 · Event" },
-  { icon: "FileText", tone: { bg: "var(--cyan-100)", fg: "var(--cyan-400)" }, title: "MRI report — knee", sub: "Jan 18 · PDF" },
+  { type: "file", title: "Lipid panel", meta: "Mar 10 · PDF", tag: "Report" },
+  { type: "medication", title: "Lisinopril 10 mg", meta: "Active · morning", tag: "Prescription" },
+  { type: "note", title: "Follow-up symptoms", meta: "Feb 28 · Note", tag: "Symptom diary" },
+  { type: "event", title: "Annual physical", meta: "Apr 2 · Event", tag: "Doctor visit" },
+  { type: "file", title: "MRI report", meta: "Jan 18 · PDF", tag: "Report" },
 ];
 function Records() {
   const [seg, setSeg] = React.useState("Mine");
@@ -184,12 +184,11 @@ function Records() {
             tone={cat === c ? { bg: "var(--color-primary)", fg: "var(--color-on-primary)" } : { bg: "var(--color-surface-variant)", fg: "var(--color-text-muted)" }} />
         ))}
       </div>
-      <Card style={{ padding: 8 }}>
-        {DOCS.map((d, i) => (
-          <ListItem key={i} icon={d.icon} iconTone={d.tone} title={d.title} subtitle={d.sub}
-            trailing={d.tag ? <Badge tone={d.tone2 || "neutral"}>{d.tag}</Badge> : <Icon name="ChevronRight" size={20} color="var(--color-outline)" />} onClick={() => {}} />
+      <div className="stack" style={{ gap: 8, paddingBottom: 20 }}>
+        {DOCS.map((document) => (
+          <DocumentCard key={document.title} {...document} />
         ))}
-      </Card>
+      </div>
     </div>
   );
 }

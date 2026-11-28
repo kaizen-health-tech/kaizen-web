@@ -26,6 +26,10 @@ const syncAllFrames = () => {
   document.querySelectorAll("iframe").forEach(syncFrameTheme);
 };
 
+document.querySelectorAll("iframe").forEach((frame) => {
+  frame.addEventListener("load", () => syncFrameTheme(frame));
+});
+
 const setTheme = (theme) => {
   root.dataset.theme = theme;
   themeLabel.textContent = theme === "light" ? "Dark" : "Light";
