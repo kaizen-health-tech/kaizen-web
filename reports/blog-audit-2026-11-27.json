@@ -1,0 +1,22 @@
+{
+  "auditDate": "2026-11-27",
+  "scope": "pending blog release and editorial calendar",
+  "pendingDraftCount": 0,
+  "releasedOnUserConfirmation": [
+    {
+      "id": 29,
+      "title": "Apps to Track a Parent's Health: Which Type You Need, and What Each One Misses",
+      "url": "/blog/caregiving/apps-to-track-a-parents-health",
+      "file": "app/(site)/blog/caregiving/apps-to-track-a-parents-health/page.tsx",
+      "status": "enabled in repository; deployment unverified",
+      "plannedDate": "2026-11-27",
+      "heroExists": true,
+      "reviewGates": "User confirmed cleared"
+    }
+  ],
+  "previousScheduledDraftsNowEnabled": [25, 26, 27, 28],
+  "deploymentVerified": false,
+  "canonicalAnalyzerAvailable": false,
+  "publicationFlagChanged": true,
+  "contentChanged": true
+}

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kaizen Health — Record pill guide</title>
+  <script>
+    const savedTheme = localStorage.getItem("kaizen-design-system-theme");
+    document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light"
+      ? savedTheme
+      : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    :root { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { margin: 0; background: var(--color-background); color: var(--color-on-background); }
+    .guide { max-width: 1120px; margin: 0 auto; padding: 36px clamp(18px, 5vw, 56px) 64px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 12px; font-size: clamp(30px, 5vw, 42px); line-height: 1.1; }
+    h2 { margin-bottom: 10px; font-size: clamp(23px, 3vw, 30px); }
+    h3 { margin: 0; font-size: 17px; }
+    .intro { max-width: 800px; margin-bottom: 28px; color: var(--color-on-surface); font-size: 17px; line-height: 1.6; }
+    .kinds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .kind, .panel, .record-list { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 20px; }
+    .kind { padding: 22px; }
+    .kind-title { display: block; margin: 18px 0 8px; font-size: 17px; }
+    .kind p { margin: 0; color: var(--color-text-muted); line-height: 1.5; }
+    .section { margin-top: 38px; padding-top: 32px; border-top: 1px solid var(--color-border); }
+    .section-copy { margin: 0 0 20px; color: var(--color-on-surface); line-height: 1.55; }
+    .panel { overflow: hidden; }
+    .spec-row { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr); gap: 18px; padding: 18px 20px; border-bottom: 1px solid var(--color-border); }
+    .spec-row:last-child { border-bottom: 0; }
+    .row-label { padding-top: 4px; font-weight: 700; }
+    .spec-content { min-width: 0; }
+    .pill-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .type-pill { display: inline-flex; min-height: 28px; box-sizing: border-box; align-items: center; padding: 4px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.25; }
+    .type-pill.small { min-height: 24px; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+    .tone-note { background: var(--yellow-100); color: var(--yellow-500); }
+    .tone-event { background: var(--heather-100); color: var(--heather-500); }
+    .tone-medication { background: var(--cyan-100); color: var(--cyan-500); }
+    .tone-file { background: var(--candy-pink-100); color: var(--candy-pink-500); }
+    .token-note { margin: 10px 0 0; color: var(--color-text-muted); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .action-pill { display: inline-flex; min-height: 44px; box-sizing: border-box; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 999px; background: var(--color-surface-strong); color: var(--violet); font-size: 15px; font-weight: 600; }
+    button.action-pill { font-family: inherit; cursor: pointer; }
+    button.action-pill:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+    [data-theme="dark"] .action-pill { background: var(--plum); color: var(--light-lilac); }
+    .action-pill .icon { color: inherit; }
+    .action-pill.done { background: var(--grass-100); color: var(--midnight); }
+    .action-pill.done .icon { color: var(--grass-300); }
+    .action-pill.locked { border: 1px solid var(--color-border); background: transparent; color: var(--color-text-muted); }
+    .action-pill[aria-busy="true"] .icon { width: 18px; height: 18px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .reason { margin: 8px 0 0; color: var(--color-text-muted); line-height: 1.45; }
+    .person-pill { display: inline-flex; min-height: 28px; box-sizing: border-box; align-items: center; gap: 7px; padding: 3px 10px 3px 4px; border: 1.5px solid var(--color-outline-variant); border-radius: 999px; background: var(--color-surface); color: var(--color-on-surface); font-weight: 600; }
+    [data-theme="dark"] .person-pill { border-color: var(--violet); }
+    .avatar { display: grid; width: 20px; height: 20px; place-items: center; border-radius: 50%; background: var(--heather-100); color: var(--heather-500); font-size: 11px; font-weight: 700; }
+    .avatar.me { background: var(--violet); color: var(--aquamarine); }
+    .avatar.group { width: 22px; height: 22px; }
+    .status-pill { display: inline-flex; min-height: 32px; box-sizing: border-box; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; color: var(--midnight); font-weight: 600; }
+    .status-pill::before { width: 10px; height: 10px; border-radius: 50%; background: currentColor; content: ""; }
+    .active { background: var(--grass-100); color: var(--midnight); }
+    .active::before { background: var(--grass-300); }
+    .paused { background: var(--orange-100); }
+    .paused::before { background: var(--orange-300); }
+    .ended { background: var(--cloud); }
+    .ended::before { background: var(--graphite); }
+    .record-list { margin-top: 20px; overflow: hidden; }
+    .list-title { padding: 14px 18px; border-bottom: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .record { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 16px 18px; }
+    .record + .record { border-top: 1px solid var(--color-border); }
+    .record-icon { margin-top: 4px; color: var(--midnight); }
+    [data-theme="dark"] .record-icon { color: var(--color-on-surface); }
+    .record-name { margin: 0 0 8px; font-size: 17px; }
+    .record-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .record-meta { margin: 10px 0 0; color: var(--color-text-muted); font-size: 13px; }
+    .check { color: var(--grass-300); }
+    .rule-list { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .rule-list li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+    .icon { display: inline-flex; width: 18px; height: 18px; flex: 0 0 auto; align-items: center; justify-content: center; }
+    .icon svg { display: block; width: 100%; height: 100%; }
+    @media (max-width: 680px) {
+      .guide { padding-top: 26px; }
+      .kinds { grid-template-columns: 1fr; }
+      .kind { padding: 18px; }
+      .spec-row { grid-template-columns: 1fr; gap: 10px; padding: 16px; }
+      .row-label { padding: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="guide">
+    <h1>Pills: one job, one look</h1>
+    <p class="intro">Shape identifies each pill’s role. Color identifies the record kind or state. Type pills keep the same colors in lists and details.</p>
+    <div class="kinds" aria-label="Pill roles">
+      <article class="kind"><span class="type-pill tone-medication">Prescription</span><strong class="kind-title">Record type</strong><p>8 pt corners. Record kind sets the tone. Read only.</p></article>
+      <article class="kind"><span class="action-pill"><span class="icon" data-icon="Kai"></span>Ask Kai</span><strong class="kind-title">Action</strong><p>Fully round, 44 pt tall, icon first. Tappable.</p></article>
+      <article class="kind"><span class="person-pill"><span class="avatar me">M</span>Me</span><strong class="kind-title">Person</strong><p>Fully round with an avatar and neutral surface.</p></article>
+    </div>
+
+    <section class="section" aria-labelledby="type-title">
+      <h2 id="type-title">Record type pills</h2>
+      <p class="section-copy">Record kind sets the tone. Use its 100 shade for fill and 500 shade for label in both themes.</p>
+      <div class="panel">
+        <div class="spec-row"><div class="row-label"><span class="icon" data-icon="FileText"></span> Note</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill tone-note">Symptom diary</span><span class="type-pill tone-note">Pain log</span><span class="type-pill tone-note">Health goal</span></div><p class="token-note">yellow-100 fill · yellow-500 label</p></div></div>
+        <div class="spec-row"><div class="row-label"><span class="icon" data-icon="Calendar"></span> Event</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill tone-event">Doctor visit</span><span class="type-pill tone-event">Lab test</span><span class="type-pill tone-event">Vaccination</span><span class="type-pill tone-event">ER visit</span><span class="type-pill tone-event">Surgery or procedure</span></div><p class="token-note">heather-100 fill · heather-500 label</p></div></div>
+        <div class="spec-row"><div class="row-label"><span class="icon" data-icon="Pill"></span> Medication</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill tone-medication">Prescription</span><span class="type-pill tone-medication">Supplements</span><span class="type-pill tone-medication">Over the counter</span><span class="type-pill tone-medication">Allergy information</span></div><p class="token-note">cyan-100 fill · cyan-500 label</p></div></div>
+        <div class="spec-row"><div class="row-label"><span class="icon" data-icon="AiAttachment"></span> File</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill tone-file">Billing</span><span class="type-pill tone-file">Report</span><span class="type-pill tone-file">Provider note</span><span class="type-pill tone-file">Education or instructions</span><span class="type-pill tone-file">Advance directive</span></div><p class="token-note">candy-pink-100 fill · candy-pink-500 label</p></div></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <div class="spec-row"><div class="row-label">Detail</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill tone-medication">Prescription</span><span class="type-pill tone-medication">Supplements</span></div><p class="token-note">28 pt min height · 13 pt semibold · 4×10 padding · 8 pt corners</p></div></div>
+        <div class="spec-row"><div class="row-label">List row</div><div class="spec-content"><div class="pill-wrap"><span class="type-pill small tone-medication">Prescription</span><span class="type-pill small tone-medication">Supplements</span><span class="type-pill small tone-medication">+3</span></div><p class="token-note">24 pt min height · 12 pt semibold · 3×8 padding · 6 pt corners. Show two type pills, then +N in the same tone.</p></div></div>
+        <div class="spec-row"><div class="row-label">Picker</div><div class="spec-content"><p class="section-copy" style="margin:0">Use picture tiles for type selection. A selected tile uses the same 100 fill, 500 border, and check mark.</p><div class="pill-wrap" style="margin-top:10px"><span class="type-pill tone-medication" style="border:2px solid var(--cyan-500)"><span class="icon check" data-icon="CircleCheck"></span>Medication</span><span class="type-pill tone-event">Event</span></div></div></div>
+      </div>
+      <div class="record-list">
+        <div class="list-title">Same pills in the document list</div>
+        <article class="record"><span class="record-icon icon" data-icon="Pill"></span><div><h3 class="record-name">Metformin</h3><div class="record-pills"><span class="type-pill small tone-medication">Prescription</span><span class="type-pill small tone-medication">Supplements</span></div></div></article>
+        <article class="record"><span class="record-icon icon" data-icon="Calendar"></span><div><h3 class="record-name">Dental</h3><div class="record-pills"><span class="type-pill small tone-event">Lab test</span><span class="person-pill"><span class="avatar">D</span>Dad</span></div></div></article>
+        <article class="record"><span class="record-icon icon" data-icon="FileText"></span><div><h3 class="record-name">Feeling feverish</h3><div class="record-pills"><span class="type-pill small tone-note">Pain log</span></div></div></article>
+        <article class="record"><span class="record-icon icon" data-icon="AiAttachment"></span><div><h3 class="record-name">Mostly one file</h3><div class="record-pills"><span class="type-pill small tone-file">Billing</span><span class="type-pill small tone-file">Report</span></div></div></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="action-title">
+      <h2 id="action-title">Kai action pills</h2>
+      <p class="section-copy">Ready actions use the selected surface and chip label color.</p>
+      <div class="panel">
+        <div class="spec-row"><div class="row-label">Ready</div><div class="spec-content"><div class="pill-wrap"><span class="action-pill"><span class="icon" data-icon="MicrochipAI"></span>Summarize</span><span class="action-pill"><span class="icon" data-icon="Brain"></span>Add to memory</span><span class="action-pill"><span class="icon" data-icon="Kai"></span>Ask Kai</span></div><p class="token-note">surface-strong fill · primary label in light theme · on-background label in dark theme</p></div></div>
+        <div class="spec-row"><div class="row-label">Working</div><div class="spec-content"><div class="pill-wrap"><span class="action-pill" aria-busy="true"><span class="icon" aria-hidden="true"></span>Summarizing</span></div><p class="token-note">Same fill · spinner replaces icon · aria-busy</p></div></div>
+        <div class="spec-row"><div class="row-label">Done</div><div class="spec-content"><div class="pill-wrap"><span class="action-pill done"><span class="icon" data-icon="CircleCheck"></span>In Kai’s memory</span></div><p class="token-note">grass-100 fill · midnight label · grass-300 check</p></div></div>
+        <div class="spec-row">
+          <div class="row-label">Unavailable</div>
+          <div class="spec-content">
+            <div class="pill-wrap">
+              <button class="action-pill locked" type="button" aria-describedby="memory-lock-summary" aria-expanded="false" aria-controls="memory-lock-reason"><span class="icon" data-icon="Lock"></span>Add to memory</button>
+            </div>
+            <p class="reason" id="memory-lock-summary">This record is about someone else.</p>
+            <p class="reason" id="memory-lock-reason" hidden>It will stay in Health Records. Kai memory is available for records you confirm are about you.</p>
+            <p class="token-note">Transparent fill · 1 pt border · muted label · lock icon · reason below the row</p>
+            <p class="reason">Tapping a premium-locked action opens the upgrade prompt.</p>
+          </div>
+        </div>
+      </div>
+      <p class="section-copy" style="margin:14px 0 0">44 pt min height · 15 pt semibold · 8×14 padding · 18 pt icon · 8 pt gap. Wrap to a second line on narrow screens.</p>
+    </section>
+
+    <section class="section" aria-labelledby="person-title">
+      <h2 id="person-title">Person and group pills</h2>
+      <p class="section-copy">People and groups use a neutral surface with an avatar. Heather remains reserved for Event record pills.</p>
+      <div class="panel">
+        <div class="spec-row"><div class="row-label">Me</div><div class="spec-content"><div class="pill-wrap"><span class="person-pill"><span class="avatar me">M</span>Me</span></div><p class="token-note">Violet avatar · aquamarine initial</p></div></div>
+        <div class="spec-row"><div class="row-label">Someone else</div><div class="spec-content"><div class="pill-wrap"><span class="person-pill"><span class="avatar">D</span>Dad</span><span class="person-pill"><span class="avatar">A</span>Aunt Rosa</span></div><p class="token-note">Heather-100 avatar · heather-500 initial · use photo when available</p></div></div>
+        <div class="spec-row"><div class="row-label">Group</div><div class="spec-content"><div class="pill-wrap"><span class="person-pill"><span class="avatar group"><span class="icon" data-icon="Users"></span></span>Family care team</span></div><p class="token-note">Same avatar colors · people icon</p></div></div>
+      </div>
+      <p class="section-copy" style="margin:14px 0 0">28 pt min height · 20 pt avatar. In the create form, person choices remain tiles.</p>
+    </section>
+
+    <section class="section" aria-labelledby="status-title">
+      <h2 id="status-title">Medication status</h2>
+      <p class="section-copy">A rounded pill with a dot shows medication status. A course displays Ended after its end date. The saved status supplies Active or Paused through that date.</p>
+      <div class="panel"><div class="spec-row"><div class="row-label">States</div><div class="spec-content"><div class="pill-wrap"><span class="status-pill active">Active</span><span class="status-pill paused">Paused</span><span class="status-pill ended">Ended</span></div><p class="token-note">100 fill · 300 dot · midnight label · fixed in both themes</p></div></div></div>
+    </section>
+
+    <section class="section" aria-labelledby="rules-title">
+      <h2 id="rules-title">Rules</h2>
+      <ul class="rule-list">
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Record order: status, type pills, then person pills. Put action pills on their own row below.</span></li>
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Use record kind as the only color source for type pills. Keep list and detail tokens the same.</span></li>
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Give every pill a text label so its meaning stays clear in either theme.</span></li>
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Avoid 300 shades with slate text for tags. Use 100 fill with 500 label.</span></li>
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Keep record tones off action pills and violet off type pills.</span></li>
+        <li><span class="icon check" data-icon="CircleCheck"></span><span>Use neutral person surfaces. Heather belongs to Event records.</span></li>
+      </ul>
+    </section>
+  </main>
+  <script src="./assets/kaizen-icons.js"></script>
+  <script>
+    document.querySelectorAll("[data-icon]").forEach((node) => {
+      const icon = window.KaizenIcons[node.dataset.icon];
+      if (!icon) return;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", icon.viewBox);
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("stroke", icon.filled ? "none" : "currentColor");
+      svg.setAttribute("fill", icon.filled ? "currentColor" : "none");
+      svg.innerHTML = icon.body;
+      node.append(svg);
+    });
+    const lockedAction = document.querySelector(".action-pill.locked");
+    const lockedReason = document.getElementById("memory-lock-reason");
+    lockedAction.addEventListener("click", () => {
+      const expanded = lockedAction.getAttribute("aria-expanded") === "true";
+      lockedAction.setAttribute("aria-expanded", String(!expanded));
+      lockedReason.hidden = expanded;
+    });
+  </script>
+</body>
+</html>

@@ -11,6 +11,7 @@ const appleStoreUrl = "https://bit.ly/kz-app-store";
 // Pages where a "download the app" push doesn't make sense.
 const HIDDEN_ON_PREFIXES = ["/chat", "/auth", "/thank-you"];
 const HIDDEN_ON_PATHS = [
+  "/download",
   "/tools/doctor-visit-summary",
   "/tools/medical-records-request-tracker",
 ];

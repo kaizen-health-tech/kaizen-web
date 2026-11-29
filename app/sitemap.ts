@@ -28,6 +28,7 @@ const secondaryRoutes = [
   "/careers/open-roles",
   "/support",
   "/contact",
+  "/download",
 ];
 
 // Utility / legal pages (lower priority)
