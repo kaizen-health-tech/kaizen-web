@@ -32,6 +32,129 @@ const stayConnectedSection = (body?: string) => ({
 
 export const releases: Release[] = [
   {
+    slug: "1-19-1-health-records-redesign-and-agentic-kai",
+    version: "1.19.1",
+    title: "Health Records, Redesigned. Kai Does More.",
+    summary:
+      "Kaizen Health v1.19.1 makes your family's records easier to find, add, and share. Kai can now fill in a medication from your voice, summarize a record, and get you ready for your next visit.",
+    publishedAt: "2026-12-04",
+    status: "general-availability",
+    audience: "everyone",
+    tags: [
+      "AI insights",
+      "Documents",
+      "Medication management",
+      "Notifications",
+      "User experience",
+      "Voice",
+    ],
+    highlights: [
+      {
+        title: "A Health Records that is easier to use",
+        description:
+          "Notes, files, medications, and events each have a cleaner layout, and adding a record is one simple flow.",
+        impact: "improved",
+      },
+      {
+        title: "Add a medication by talking to Kai",
+        description:
+          "Say the name, strength, and how you take it, and Kai fills in the form for you to check and save.",
+        impact: "new",
+      },
+      {
+        title: "Kai summaries for your records",
+        description:
+          "Tap Summarize on a record for a plain-language summary, suggested next steps, and questions to ask your care team.",
+        impact: "new",
+      },
+      {
+        title: "Prepare for your next visit",
+        description:
+          "Tap Prepare for visit and Kai builds one pre-visit summary from your recent records and wearable data.",
+        impact: "new",
+      },
+      {
+        title: "Notifications open the right record",
+        description: "Tap a notification and land on the right record.",
+        impact: "fixed",
+      },
+      {
+        title: "A more focused Kai voice",
+        description:
+          "Kai's voice assistant stays focused on health and care questions.",
+        impact: "improved",
+      },
+    ],
+    sections: [
+      {
+        heading: "A Health Records that is easier to use",
+        body: "Notes, files, medications, and events each have a cleaner layout. Adding a record is one simple flow:",
+        media: {
+          src: "/images/updates/1-19-1-health-records.png",
+          alt: "The redesigned Health Records list with search, filters, and grouped records, and a medication schedule that Kai filled in from a voice recording.",
+          width: 1200,
+          height: 1686,
+          caption: "Images show sample data.",
+        },
+        bullets: [
+          "Choose who the record is about.",
+          "Add a title.",
+          "Attach a scan, photo, file, or voice recording.",
+          "Decide whether to share it with a group or keep it private.",
+        ],
+      },
+      {
+        heading: "Add a medication by talking to Kai",
+        body: "Say the name, strength, and how you take it, and Kai fills in the form. Check what Kai heard against your label, then save.",
+        bullets: [
+          "The new schedule reads like a sentence.",
+          "Dose and refill reminders keep you on track.",
+          "Kaizen warns you if an amount looks higher than usual.",
+        ],
+      },
+      {
+        heading: "Summaries for your records",
+        body: "Tap Summarize on a record and Kai gives you a plain-language summary, suggested next steps, and questions to ask your care team. You can share the summary with family or a caregiver.",
+        media: {
+          src: "/images/updates/1-19-1-summary-visit-prep.png",
+          alt: "A Kai summary of a blood test with low hemoglobin and ferritin flagged, and a visit prep card with questions to ask at an upcoming primary care follow-up.",
+          width: 1200,
+          height: 1812,
+          caption: "Images show sample data.",
+        },
+        bullets: [
+          "Names, birth dates, and ID numbers are left out of a shared summary.",
+          "Your original file stays private.",
+        ],
+      },
+      {
+        heading: "Be ready for your next appointment",
+        body: "Tap Prepare for visit. Kai reads your recent notes, files, medications, and wearable data, builds one pre-visit summary, and notifies you when it is ready. Your event reminder will nudge you to prepare, too.",
+      },
+      {
+        heading: "Also in 1.19.1",
+        body: "Smaller changes that make the app work better day to day.",
+        bullets: [
+          "Notifications: tap a notification and land on the right record.",
+          "Kai voice: Kai's voice assistant stays focused on health and care questions.",
+          "Languages: Kaizen Health is available in English, Spanish, Hindi, Chinese, Korean, and Japanese.",
+        ],
+      },
+      {
+        heading: "About Kai summaries and visit prep",
+        body: "Kai summaries and visit prep use AI and can be inaccurate. Always check important details with your care team and the original document. Free accounts have a daily Kai limit; Premium is unlimited.",
+      },
+      {
+        heading: "Availability",
+        body: "This update pairs Kaizen Health App v1.19.1 with backend v1.19.3. Update Kaizen on your supported iPhone or Android device from the App Store or Google Play.",
+      },
+      stayConnectedSection(
+        "Tell us how the new Health Records feels, whether adding a medication by voice saved you time, and how Kai's summaries and visit prep worked for your last appointment.",
+      ),
+    ],
+    resources: defaultResources,
+  },
+  {
     slug: "1-18-2-new-onboarding-and-group-invite-links",
     version: "1.18.2",
     title: "A Warmer Welcome, and an Easier Way to Bring Family In",
