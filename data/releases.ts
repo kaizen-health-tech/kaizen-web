@@ -32,6 +32,152 @@ const stayConnectedSection = (body?: string) => ({
 
 export const releases: Release[] = [
   {
+    slug: "1-19-2-profile-redesign-and-kaizen-care-card",
+    version: "1.19.2",
+    title: "A New Profile, and a Kaizen Care Card That Speaks for You",
+    summary:
+      "Profile is redesigned around the Kaizen Care Card: your allergies, medicines, conditions, and people to call in one place, ready to show a doctor in a locked view. Share it with people in your care group, and edit your profile more easily.",
+    publishedAt: "2026-12-06",
+    status: "general-availability",
+    audience: "everyone",
+    tags: [
+      "Family sharing",
+      "Medication management",
+      "Privacy",
+      "Profiles",
+      "Safety",
+      "User experience",
+    ],
+    highlights: [
+      {
+        title: "The Kaizen Care Card",
+        description:
+          "Keep your basics, allergies, medicines, conditions and implants, notes for responders, and people to call on one card in Profile.",
+        impact: "new",
+      },
+      {
+        title: "Show doctor",
+        description:
+          "Open a locked view of your card for a doctor or paramedic, with allergies first and a button to call the people you chose.",
+        impact: "new",
+      },
+      {
+        title: "Share your card with your care group",
+        description:
+          "Choose who in your care group can view your card. They can't edit it, and you can stop sharing at any time.",
+        impact: "new",
+      },
+      {
+        title: "A reminder to keep your card current",
+        description:
+          "Kaizen asks you to review your card every 3 months and marks it when a check is due.",
+        impact: "new",
+      },
+      {
+        title: "A redesigned Profile",
+        description:
+          "Quick tiles for Kai memories, WhatsApp, care groups, and Premium, a compact Connections card, and one Settings card.",
+        impact: "improved",
+      },
+      {
+        title: "A clearer Edit profile",
+        description:
+          "Change your photo, details, and address on one screen, and get a prompt before you leave with unsaved changes.",
+        impact: "improved",
+      },
+    ],
+    sections: [
+      {
+        heading: "If you can't speak for yourself, this card speaks for you",
+        body: "The Kaizen Care Card sits at the top of Profile. It is private until you choose to share it. Tap Create medical card to start, then add only what you want on it. You can preview the card as you go, and Kaizen shows how many sections you have added.",
+        media: {
+          src: "/images/updates/1-19-2-kaizen-care-card.png",
+          alt: "A Kaizen Care Card on the Profile screen with Show doctor and Edit card actions, beside the locked doctor view showing blood type, allergies first, and a button to call the first person on the list.",
+          width: 1200,
+          height: 1686,
+          caption: "Images show sample data.",
+        },
+        bullets: [
+          "Basics: date of birth, sex, blood type, and the languages you speak. Kaizen can suggest your date of birth from your profile.",
+          "Allergies: what you are allergic to, what happens, how serious it is, and whether you carry an epinephrine pen. You can also mark no known allergies.",
+          "Medicines: your active medicines come from Health Records, so you keep one list up to date.",
+          "Conditions and implants, and notes for responders, such as difficulty hearing or a mobility aid.",
+          "Insurance: a masked reference from Medical Information, showing only the last four digits of your member ID.",
+          "People to call: add people from your phone contacts, your care groups, or by hand, and set the order a doctor should call them in.",
+        ],
+      },
+      {
+        heading: "Show doctor: a locked view for emergencies",
+        body: "Tap Show doctor, or press and hold the card on Profile, to open a view made for a doctor or paramedic. On Profile, you can also tap the card to flip it and see a short medical summary.",
+        bullets: [
+          "Allergies come first, then medicines, conditions and implants, and the people to call, in your order.",
+          "A Call button phones the first person on your list, and each person on the list can be called from the view. Calls use your phone, and Kaizen does not record them.",
+          "The view is locked. To leave, press and hold, then confirm it is you with your phone's lock, such as Face ID or a fingerprint.",
+          "On iPhone, the screen brightens and stays on while the doctor view is open.",
+          "The doctor can switch the view's labels to English, Chinese, or Spanish. What you entered on the card stays as you wrote it.",
+          "Each card says who entered the information and when. It reminds the reader to confirm before treatment, because the card is not a medical record.",
+        ],
+      },
+      {
+        heading: "Share your card with the people who care for you",
+        body: "Under Who can see it, choose which members of your care group can view your card. Sharing is off until you turn it on for a person.",
+        bullets: [
+          "People you share with can view your card in Kaizen and open it in Show doctor. They cannot edit it.",
+          "Access ends automatically if either of you leaves the care group.",
+          "Cards shared with you appear behind your own card. Switch between cards, and tap Back to me to return to yours.",
+          "Adding someone to People to call only lists who to call. It does not give them access to your card.",
+        ],
+      },
+      {
+        heading: "A card that stays current",
+        body: "Each card shows when it was last checked. After 3 months, a Check me ribbon appears, and you can mark the card reviewed. If notifications are on, Kaizen sends one reminder when a review is due. The reminder contains no health details.",
+      },
+      {
+        heading: "A redesigned Profile",
+        body: "Profile now starts with your Care Card and puts the things you use most within one tap.",
+        media: {
+          src: "/images/updates/1-19-2-new-profile.png",
+          alt: "The redesigned Profile with a Connections card showing four live sources, tiles for Kai remembers, Kai on WhatsApp, Care groups, and Premium, a grouped Settings card, and the new Edit profile photo card.",
+          width: 1200,
+          height: 1686,
+          caption: "Images show sample data.",
+        },
+        bullets: [
+          "Connections shows how many sources are live.",
+          "Tiles open Kai memories, Kai on WhatsApp, care groups, and Premium.",
+          "Settings are grouped into one card.",
+          "Sign out is a labeled button at the bottom of Profile, instead of an icon in the header.",
+        ],
+      },
+      {
+        heading: "Edit profile and account deletion",
+        body: "Edit profile is rebuilt so your details are easier to change.",
+        bullets: [
+          "Change your photo with clear progress. If an upload fails, your old photo stays.",
+          "If you leave with unsaved changes, Kaizen asks whether to save them.",
+          "For accounts in India, the address form lists Indian states and union territories and asks for a PIN code.",
+          "Delete account now has its own screen. It lists what is deleted and asks you to confirm that you understand it cannot be undone.",
+        ],
+      },
+      {
+        heading: "About the Kaizen Care Card",
+        body: "You enter the information on your Care Card, and Kaizen does not verify it. Review your card regularly, and keep your current medicines up to date in Health Records.",
+      },
+      {
+        heading: "Availability",
+        body: "This update pairs Kaizen Health App v1.19.2 with backend v1.19.4. Update Kaizen on your supported iPhone or Android device from the App Store or Google Play, then open Profile to create your Kaizen Care Card.",
+      },
+      {
+        heading: "Language support",
+        body: "The Kaizen Care Card and the redesigned Profile are available in English only in this release. Support for Spanish, Hindi, Chinese, Korean, and Japanese is rolling out shortly. Until then, these screens appear in English when the app is set to another language. The one exception is the doctor view, whose labels can already be switched to Chinese or Spanish.",
+      },
+      stayConnectedSection(
+        "Tell us what you put on your Kaizen Care Card, whether Show doctor was easy to use, and who you shared your card with.",
+      ),
+    ],
+    resources: defaultResources,
+  },
+  {
     slug: "1-19-1-health-records-redesign-and-agentic-kai",
     version: "1.19.1",
     title: "Health Records, Redesigned. Kai Does More.",
