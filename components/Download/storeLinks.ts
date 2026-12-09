@@ -1,14 +1,19 @@
 import type { DownloadFeature, PhoneScreen, StoreLink } from "@/types/download";
 
+export const APP_STORE_URL =
+  "https://apps.apple.com/us/app/kaizen-health-family/id6472772538";
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=io.kaizenhealth.app";
+
 export const STORE_LINKS: StoreLink[] = [
   {
-    href: "https://apps.apple.com/us/app/kaizen-health-family/id6472772538",
+    href: APP_STORE_URL,
     image: "/images/hero/app-store-dark.svg",
     alt: "Download on the App Store",
     width: 119,
   },
   {
-    href: "https://play.google.com/store/apps/details?id=io.kaizenhealth.app",
+    href: PLAY_STORE_URL,
     image: "/images/hero/android-store-dark.svg",
     alt: "Get it on Google Play",
     width: 135,

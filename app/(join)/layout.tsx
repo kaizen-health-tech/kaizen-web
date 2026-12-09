@@ -15,7 +15,9 @@ const sourceSans = Source_Sans_3({
 // The join URL carries a credential (the invite code), so this page must not
 // load analytics, which would record the full URL, and must not send a referrer
 // to the store pages it links to. It also gets no header or footer: the page
-// has one job.
+// has one job. /groups (where the invite email's button lands outside the app)
+// and /documents (the same for the shared-records email) live here too: they
+// are read by people who got those emails, not site visitors.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: { index: false, follow: false },
