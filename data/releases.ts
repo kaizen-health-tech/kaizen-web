@@ -32,6 +32,93 @@ const stayConnectedSection = (body?: string) => ({
 
 export const releases: Release[] = [
   {
+    slug: "1-20-0-family-health-assistant",
+    version: "1.20.0",
+    title: "A family health assistant for the days between visits",
+    summary:
+      "Explore redesigned Groups and Health Profile, see how Kai follows up on symptoms, and choose which check-ins fit your day.",
+    publishedAt: "2026-12-11",
+    status: "general-availability",
+    audience: "everyone",
+    heroImage: "/images/blog/shared-family-record-kitchen-conversation.png",
+    heroImageAlt:
+      "Three family members looking over a notebook and laptop at the kitchen table.",
+    heroImageWidth: 1536,
+    heroImageHeight: 1024,
+    tags: ["Family sharing", "Health Score", "Kai", "Notifications"],
+    highlights: [
+      {
+        title: "Redesigned Groups",
+        description:
+          "See who’s in your care group, who’s been invited, and what each person chooses to share.",
+        impact: "improved",
+      },
+      {
+        title: "A clearer Health Profile",
+        description:
+          "Explore your Health Score over time and see which readings contributed to it.",
+        impact: "improved",
+      },
+      {
+        title: "A new notification scheduler",
+        description:
+          "Choose the check-ins you want. Kaizen spaces them out and keeps evenings and early mornings quiet.",
+        impact: "new",
+      },
+      {
+        title: "Kai checks back",
+        description:
+          "Log a symptom while it’s fresh. A few days later, Kai can ask whether it cleared up.",
+        impact: "improved",
+      },
+    ],
+    sections: [
+      {
+        heading: "When did that cough start?",
+        body: "On Tuesday, you mention a cough to your sister. By the time you see your doctor, neither of you can remember whether it started before or after the weekend. That small detail is easy to lose between visits. It’s also the kind of thing we want a family health assistant to help you remember.",
+      },
+      {
+        heading: "Tell Kai once, then pick up where you left off",
+        body: "When Kai asks how you’re doing, tap All good or Log minor issue. For that cough, choose when it started, how severe it feels, and add a note if you want. With Symptom Follow-Ups on, Kai can check back a few days later. Tap Cleared up or Still ongoing.",
+        bullets: [
+          "Look back at the symptom in your Health Profile timeline. All good responses stay off the timeline.",
+          "Choose Save as Health Record if you want to keep a private note in your records.",
+          "Turn on Pre-Appointment Reminders for a chance to jot down what you want to mention before a visit.",
+        ],
+      },
+      {
+        heading: "Choose what your family can see",
+        body: "Maybe your sister helps with appointments and you’d like her to see your calendar. In the redesigned Groups screen, open your care group and look for Who sees what. You can check what others share with you and what you share with the group. You can join with every sharing option off.",
+        bullets: [
+          "Choose separately for each group whether to share Clinical, Source Data, eligible imported health records, or Google Calendar.",
+          "With calendar sharing on, the group sees event titles and times. Private events appear as Busy.",
+          "Everyone active in the group can see the categories you turn on, including people who join later. Check the member list before sharing.",
+        ],
+      },
+      {
+        heading: "See what went into your Health Score",
+        body: "If your score changed this week, open Overall in Health Profile. Switch between Daily, Weekly, and Monthly views, then select a point on the chart to see the score for that period. Expand Sleep, Activity, Cardio, or Weight to see the readings behind it. You can also see when data is missing or out of date.",
+      },
+      {
+        heading: "Make room for the check-ins you want",
+        body: "Under Proactive Health Check-ins in your notification settings, choose individual topics or pause them all. The new scheduler limits proactive notifications to one a day and three a week, with quiet hours from 8 p.m. to 9 a.m. Medication and event reminders keep their own schedules.",
+        bullets: [
+          "Try Weekly Pulse Checks and Symptom Follow-Ups if you want help remembering changes between visits.",
+          "Choose Caregiver Check-Ins for reminders you set to check on a family member.",
+          "Premium adds report follow-ups, wearable nudges, and research updates on topics you follow.",
+        ],
+      },
+      {
+        heading: "Try it in Kaizen Health 1.20.0",
+        body: "A good place to start is a conversation with the person who helps you most. Decide what would be useful to share, then open your group together and check that the settings match. Kai can help you keep track of questions for your next visit. AI can make mistakes, so check important health information with your care team.",
+        bullets: [
+          linkBullet("Get the latest version of Kaizen Health", "/download"),
+        ],
+      },
+    ],
+    resources: defaultResources,
+  },
+  {
     slug: "1-19-2-profile-redesign-and-kaizen-care-card",
     version: "1.19.2",
     title: "A New Profile, and a Kaizen Care Card That Speaks for You",
