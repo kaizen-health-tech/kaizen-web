@@ -40,11 +40,11 @@ export const releases: Release[] = [
     publishedAt: "2026-12-11",
     status: "general-availability",
     audience: "everyone",
-    heroImage: "/images/blog/shared-family-record-kitchen-conversation.png",
+    heroImage: "/images/updates/1-20-0-kai-check-in.png",
     heroImageAlt:
-      "Three family members looking over a notebook and laptop at the kitchen table.",
-    heroImageWidth: 1536,
-    heroImageHeight: 1024,
+      "A sample check-in logs a mild cough. A few days later, Kai asks whether it cleared up or is still ongoing.",
+    heroImageWidth: 1200,
+    heroImageHeight: 1480,
     tags: ["Family sharing", "Health Score", "Kai", "Notifications"],
     highlights: [
       {
