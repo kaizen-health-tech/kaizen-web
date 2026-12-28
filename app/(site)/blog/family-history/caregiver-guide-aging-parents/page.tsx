@@ -503,53 +503,55 @@ const SupportingAgingParents = () => {
         a quick-scan comparison; the checklist that follows covers each
         option in more detail.
       </p>
-      <table className="w-full text-left border border-gray-300">
-        <thead className="bg-gray-100">
-          <tr>
-            <th className="p-2 font-semibold">Service</th>
-            <th className="p-2 font-semibold">Best for</th>
-            <th className="p-2 font-semibold">Typical setting</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="border-t">
-            <td className="p-2 font-medium">In-home care</td>
-            <td className="p-2">
-              Daily-living help (bathing, dressing, meals) or skilled
-              nursing/therapy visits
-            </td>
-            <td className="p-2">Your parent&apos;s home</td>
-          </tr>
-          <tr className="border-t">
-            <td className="p-2 font-medium">Adult day programs</td>
-            <td className="p-2">
-              Regular caregiver respite plus social activity for your parent
-            </td>
-            <td className="p-2">Licensed day center, weekdays</td>
-          </tr>
-          <tr className="border-t">
-            <td className="p-2 font-medium">Meal delivery</td>
-            <td className="p-2">
-              Nutrition and a daily check-in for parents living alone
-            </td>
-            <td className="p-2">Delivered to the home</td>
-          </tr>
-          <tr className="border-t">
-            <td className="p-2 font-medium">Transportation services</td>
-            <td className="p-2">
-              Medical appointments and errands once driving isn&apos;t safe
-            </td>
-            <td className="p-2">Shuttle, dial-a-ride, or volunteer driver</td>
-          </tr>
-          <tr className="border-t">
-            <td className="p-2 font-medium">Geriatric care management</td>
-            <td className="p-2">
-              Coordinating complex or multi-provider care
-            </td>
-            <td className="p-2">Privately hired, oversees the full team</td>
-          </tr>
-        </tbody>
-      </table>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left border border-gray-300">
+          <thead className="bg-gray-100">
+            <tr>
+              <th className="p-2 font-semibold">Service</th>
+              <th className="p-2 font-semibold">Best for</th>
+              <th className="p-2 font-semibold">Typical setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t">
+              <td className="p-2 font-medium">In-home care</td>
+              <td className="p-2">
+                Daily-living help (bathing, dressing, meals) or skilled
+                nursing/therapy visits
+              </td>
+              <td className="p-2">Your parent&apos;s home</td>
+            </tr>
+            <tr className="border-t">
+              <td className="p-2 font-medium">Adult day programs</td>
+              <td className="p-2">
+                Regular caregiver respite plus social activity for your parent
+              </td>
+              <td className="p-2">Licensed day center, weekdays</td>
+            </tr>
+            <tr className="border-t">
+              <td className="p-2 font-medium">Meal delivery</td>
+              <td className="p-2">
+                Nutrition and a daily check-in for parents living alone
+              </td>
+              <td className="p-2">Delivered to the home</td>
+            </tr>
+            <tr className="border-t">
+              <td className="p-2 font-medium">Transportation services</td>
+              <td className="p-2">
+                Medical appointments and errands once driving isn&apos;t safe
+              </td>
+              <td className="p-2">Shuttle, dial-a-ride, or volunteer driver</td>
+            </tr>
+            <tr className="border-t">
+              <td className="p-2 font-medium">Geriatric care management</td>
+              <td className="p-2">
+                Coordinating complex or multi-provider care
+              </td>
+              <td className="p-2">Privately hired, oversees the full team</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <ul>
         <li>
           <span className="font-semibold">In-Home Care Services:</span> If

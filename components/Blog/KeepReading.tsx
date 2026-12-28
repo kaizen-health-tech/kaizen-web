@@ -37,7 +37,7 @@ const KeepReading = ({ currentUrl, categoryKey }: KeepReadingProps) => {
                 <h4 className="text-[22px] font-semibold leading-[1.22] tracking-[-.4px] text-midnight text-pretty group-hover:text-violet">
                   {post.title}
                 </h4>
-                {post.readTime && <span className="text-sm text-space">{post.readTime}</span>}
+                {post.readTime && <span className="text-sm text-graphite">{post.readTime}</span>}
               </Link>
             );
           })}

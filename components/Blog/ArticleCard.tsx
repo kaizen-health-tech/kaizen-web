@@ -39,7 +39,7 @@ const ArticleCard = ({ post }: ArticleCardProps) => {
       {post.metadata && (
         <p className="text-[17px] leading-[1.55] text-text-body text-pretty">{post.metadata}</p>
       )}
-      <span className="text-sm text-space">
+      <span className="text-sm text-graphite">
         {post.author?.name}
         {post.author?.name && post.readTime ? " · " : ""}
         {post.readTime}

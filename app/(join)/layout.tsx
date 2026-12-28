@@ -17,7 +17,8 @@ const sourceSans = Source_Sans_3({
 // to the store pages it links to. It also gets no header or footer: the page
 // has one job. /groups (where the invite email's button lands outside the app)
 // and /documents (the same for the shared-records email) live here too: they
-// are read by people who got those emails, not site visitors.
+// are read by people who got those emails, not site visitors. /insights is the
+// public page of a shared story: which health story somebody opens is private too.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: { index: false, follow: false },

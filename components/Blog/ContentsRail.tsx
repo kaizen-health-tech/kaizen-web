@@ -71,7 +71,7 @@ const ContentsRail = ({ sections, tags = [] }: ContentsRailProps) => {
 
   const tagList = (
     <div className="mt-3 flex flex-col gap-2 border-t border-cloud pt-5">
-      <span className="text-sm font-bold uppercase tracking-[1.2px] text-space">
+      <span className="text-sm font-bold uppercase tracking-[1.2px] text-graphite">
         Filed under
       </span>
       {tags.map((tag) => (
@@ -93,7 +93,7 @@ const ContentsRail = ({ sections, tags = [] }: ContentsRailProps) => {
           aria-expanded={mobileOpen}
           className="flex w-full items-center justify-between rounded-2xl border border-cloud bg-lavender px-5 py-4"
         >
-          <span className="text-sm font-bold uppercase tracking-[1.2px] text-space">
+          <span className="text-sm font-bold uppercase tracking-[1.2px] text-graphite">
             On this page
           </span>
           <KaizenIcon
@@ -114,7 +114,7 @@ const ContentsRail = ({ sections, tags = [] }: ContentsRailProps) => {
       <aside className="sticky top-6 hidden flex-col gap-4 lg:flex">
         {sections.length > 0 && (
           <>
-            <span className="text-sm font-bold uppercase tracking-[1.2px] text-space">
+            <span className="text-sm font-bold uppercase tracking-[1.2px] text-graphite">
               On this page
             </span>
             {sectionLinks}

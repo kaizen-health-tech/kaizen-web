@@ -230,6 +230,14 @@
   }
 }
 
+/* Keep keyboard focus and in-page jumps clear of the fixed download bar
+   (components/StickyMobileCTA), which only shows below `lg`. */
+@media (width < 64rem) {
+  html:has([data-sticky-mobile-cta]) {
+    scroll-padding-bottom: 5rem;
+  }
+}
+
 @media (max-width: 1280px) {
   .navbar {
     @apply max-h-[70vh] overflow-y-auto;
@@ -321,8 +329,12 @@
   @apply list-none;
 }
 
-pre {
-  @apply relative mb-2 rounded-lg bg-strokedark px-4 py-2;
+/* In the base layer so a block's own utility classes (background, padding)
+   win over these defaults. */
+@layer base {
+  pre {
+    @apply relative mb-2 rounded-lg bg-strokedark px-4 py-2;
+  }
 }
 .prism-copy-button {
   @apply absolute right-2 top-2 h-[26px] rounded bg-white px-4 text-primary;

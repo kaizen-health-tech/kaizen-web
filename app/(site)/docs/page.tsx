@@ -77,7 +77,7 @@ const DocCard = ({ doc, featured }: { doc: LegalDoc; featured: boolean }) => (
         {doc.summary}
       </span>
       {featured && (
-        <span className="mt-6 inline-flex w-max items-center gap-2 rounded-full bg-aquamarine/15 px-3.5 py-1.5 text-sm font-medium text-aquamarine">
+        <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-aquamarine/15 px-3.5 py-1.5 text-sm font-medium text-aquamarine">
           We never sell your health data or use it for advertising.
         </span>
       )}

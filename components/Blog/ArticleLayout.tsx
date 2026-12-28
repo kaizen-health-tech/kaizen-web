@@ -108,8 +108,8 @@ const ArticleLayout = ({
 
       <div className="border-b border-cloud bg-lavender px-4 pb-10 pt-35 md:px-8 lg:pt-45 xl:px-0 xl:pt-40">
         <div className="mx-auto max-w-[900px]">
-          <div className="mb-5.5 flex items-center gap-2.5 text-base text-space">
-            <Link href="/blog" className="hover:text-graphite">
+          <div className="mb-5.5 flex items-center gap-2.5 text-base text-graphite">
+            <Link href="/blog" className="hover:text-midnight">
               Blog
             </Link>
             <span>/</span>
