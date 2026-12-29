@@ -31,6 +31,7 @@ export type PublicInsightResult =
 export type InsightClaimsProps = {
   title: string;
   claims: InsightClaim[];
+  numbered: boolean;
   bullets?: boolean;
 };
 

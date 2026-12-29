@@ -28,7 +28,12 @@ const formatEnd = (value: string) =>
 
 const SECTION_TITLE = "text-xl font-semibold tracking-[-0.01em] text-midnight";
 
-const InsightClaims = ({ title, claims, bullets }: InsightClaimsProps) => {
+const InsightClaims = ({
+  title,
+  claims,
+  numbered,
+  bullets,
+}: InsightClaimsProps) => {
   const List = bullets ? "ul" : "div";
   const Item = bullets ? "li" : "p";
   return (
@@ -42,16 +47,17 @@ const InsightClaims = ({ title, claims, bullets }: InsightClaimsProps) => {
         {claims.map(({ text, sources }, index) => (
           <Item key={index}>
             {text}{" "}
-            {sources.map((source) => (
-              <a
-                key={source}
-                href={`#source-${source + 1}`}
-                aria-label={`Source ${source + 1}`}
-                className="text-sm font-semibold text-violet"
-              >
-                [{source + 1}]
-              </a>
-            ))}
+            {numbered &&
+              sources.map((source) => (
+                <a
+                  key={source}
+                  href={`#source-${source + 1}`}
+                  aria-label={`Source ${source + 1}`}
+                  className="text-sm font-semibold text-violet"
+                >
+                  [{source + 1}]
+                </a>
+              ))}
           </Item>
         ))}
       </List>
@@ -66,6 +72,8 @@ const InsightClaims = ({ title, claims, bullets }: InsightClaimsProps) => {
  */
 export const InsightArticle = ({ insight }: InsightArticleProps) => {
   const { image, publishers, publishedAt, validUntil, expired } = insight;
+  // Numbers tell sources apart, so a story with one source has none.
+  const numbered = insight.sources.length > 1;
   const meta = [publishers.join(", "), publishedAt && formatDate(publishedAt)]
     .filter(Boolean)
     .join(" · ");
@@ -113,12 +121,22 @@ export const InsightArticle = ({ insight }: InsightArticleProps) => {
           Written by AI from the sources below. It is general information, not
           medical advice.
         </p>
-        <InsightClaims title="Highlights" claims={insight.highlights} bullets />
-        <InsightClaims title="Summary" claims={insight.summary} />
+        <InsightClaims
+          title="Highlights"
+          claims={insight.highlights}
+          numbered={numbered}
+          bullets
+        />
+        <InsightClaims
+          title="Summary"
+          claims={insight.summary}
+          numbered={numbered}
+        />
         {insight.limitations.length > 0 && (
           <InsightClaims
             title="What to keep in mind"
             claims={insight.limitations}
+            numbered={numbered}
             bullets
           />
         )}
@@ -131,7 +149,11 @@ export const InsightArticle = ({ insight }: InsightArticleProps) => {
                 id={`source-${index + 1}`}
                 className="flex gap-3 px-4 py-3 text-base text-text-body"
               >
-                <span className="font-semibold text-midnight">{index + 1}</span>
+                {numbered && (
+                  <span className="font-semibold text-midnight">
+                    {index + 1}
+                  </span>
+                )}
                 <span className="min-w-0 break-words">
                   {source.url ? (
                     <a

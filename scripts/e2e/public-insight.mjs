@@ -11,6 +11,8 @@
 // 5. The page is indexed, listed or cached, or loads analytics.
 // 6. Something about the visitor travels to the backend.
 // 7. A claim, a limitation, a credit, a source or the AI label is missing.
+// 8. A story with one source still numbers it, or a story with more sources
+//    loses its numbers.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
@@ -143,6 +145,27 @@ try {
       "https://images.example/a.jpg",
     ].filter((part) => !html.includes(part));
     return `${status}/${missing.join() || "none"}`;
+  });
+  const numbers = (html) =>
+    [
+      html.match(/href="#source-\d+"/g)?.length ?? 0,
+      html.match(/<span class="font-semibold text-midnight">\d+<\/span>/g)
+        ?.length ?? 0,
+    ].join("/");
+  await check("story: two sources, numbered claims and rows", "5/2", async () =>
+    numbers((await get("/insights/story1")).html),
+  );
+  await check("story: one source, no numbers", "0/0/true", async () => {
+    const only = (claims) => claims.map(({ text }) => ({ text, sources: [0] }));
+    show({
+      highlights: only(story.highlights),
+      summary: only(story.summary),
+      limitations: only(story.limitations),
+      sources: story.sources.slice(0, 1),
+    });
+    const { html } = await get("/insights/story1");
+    show();
+    return `${numbers(html)}/${html.includes('href="https://journal.example/study"')}`;
   });
   await check("story: the preview names it", "Synthetic headline/Synthetic highlight one", async () => {
     const { text } = await get("/insights/story1");
