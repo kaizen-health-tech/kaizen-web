@@ -30,6 +30,11 @@ export const PILL_VARIANTS: Record<
     pill: "border border-white/25 text-white hover:border-white/60",
     icon: "bg-white/10",
   },
+  // The last step of an action that cannot be undone.
+  danger: {
+    pill: "bg-red-700 text-white hover:bg-red-800",
+    icon: "bg-white/15",
+  },
 };
 
 export const PILL_SIZES: Record<

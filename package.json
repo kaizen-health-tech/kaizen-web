@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test lib/*.test.ts",
-    "e2e:public-insight": "node scripts/e2e/public-insight.mjs"
+    "e2e:public-insight": "node scripts/e2e/public-insight.mjs",
+    "e2e:insight-staff": "node scripts/e2e/insight-staff.mjs"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",

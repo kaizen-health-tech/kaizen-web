@@ -19,7 +19,8 @@ export type PillVariant =
   | "soft"
   | "aquamarine"
   | "outline"
-  | "outlineInverse";
+  | "outlineInverse"
+  | "danger";
 
 export type PillSize = "sm" | "md";
 

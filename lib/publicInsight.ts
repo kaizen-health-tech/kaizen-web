@@ -34,7 +34,7 @@ const readClaims = (value: unknown): InsightClaim[] =>
 
 // Null when a part is missing. Half a story could hide a limitation or show a
 // claim without its evidence.
-const readInsight = (value: unknown): PublicInsight | null => {
+export const readInsight = (value: unknown): PublicInsight | null => {
   const item = (value ?? {}) as Record<string, unknown>;
   const image = (item.image ?? {}) as Record<string, unknown>;
   const imageUrl = readUrl(image.url);
@@ -64,7 +64,10 @@ const readInsight = (value: unknown): PublicInsight | null => {
     id: readText(item.id),
     headline,
     expired: item.expired === true,
-    image: imageUrl === null ? null : { url: imageUrl, credit: readText(image.credit) },
+    image:
+      imageUrl === null
+        ? null
+        : { url: imageUrl, credit: readText(image.credit) },
     publishers: Array.isArray(item.publishers)
       ? item.publishers.map(readText).filter(Boolean)
       : [],

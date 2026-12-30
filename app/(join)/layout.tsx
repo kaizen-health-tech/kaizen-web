@@ -19,6 +19,7 @@ const sourceSans = Source_Sans_3({
 // and /documents (the same for the shared-records email) live here too: they
 // are read by people who got those emails, not site visitors. /insights is the
 // public page of a shared story: which health story somebody opens is private too.
+// /staff/insights is the review page of those stories, for signed-in staff.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: { index: false, follow: false },

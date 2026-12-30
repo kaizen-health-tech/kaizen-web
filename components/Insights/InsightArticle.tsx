@@ -65,6 +65,76 @@ const InsightClaims = ({
   );
 };
 
+/** The text of a story with its sources. The review page for staff has it too. */
+export const InsightText = ({ insight }: InsightArticleProps) => {
+  // Numbers tell sources apart, so a story with one source has none.
+  const numbered = insight.sources.length > 1;
+  return (
+    <>
+      <InsightClaims
+        title="Highlights"
+        claims={insight.highlights}
+        numbered={numbered}
+        bullets
+      />
+      <InsightClaims
+        title="Summary"
+        claims={insight.summary}
+        numbered={numbered}
+      />
+      {insight.limitations.length > 0 && (
+        <InsightClaims
+          title="What to keep in mind"
+          claims={insight.limitations}
+          numbered={numbered}
+          bullets
+        />
+      )}
+      <section className="mt-9">
+        <h2 className={SECTION_TITLE}>Sources</h2>
+        <ol className="mt-3 divide-y divide-cloud rounded-2xl border border-cloud">
+          {insight.sources.map((source, index) => (
+            <li
+              key={index}
+              id={`source-${index + 1}`}
+              className="flex gap-3 px-4 py-3 text-base text-text-body"
+            >
+              {numbered && (
+                <span className="font-semibold text-midnight">{index + 1}</span>
+              )}
+              <span className="min-w-0 break-words">
+                {source.url ? (
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-violet underline underline-offset-2"
+                  >
+                    {source.title || source.name}
+                  </a>
+                ) : (
+                  <span className="font-semibold text-midnight">
+                    {source.title || source.name}
+                  </span>
+                )}
+                <span className="block text-sm">
+                  {[
+                    source.name,
+                    source.credit !== source.name && source.credit,
+                    source.publishedAt && formatDate(source.publishedAt),
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
+  );
+};
+
 /**
  * The public page of one story: the same text as in the app, without an
  * account. Story text comes from publishers and a model. React escapes it, and
@@ -72,8 +142,6 @@ const InsightClaims = ({
  */
 export const InsightArticle = ({ insight }: InsightArticleProps) => {
   const { image, publishers, publishedAt, validUntil, expired } = insight;
-  // Numbers tell sources apart, so a story with one source has none.
-  const numbered = insight.sources.length > 1;
   const meta = [publishers.join(", "), publishedAt && formatDate(publishedAt)]
     .filter(Boolean)
     .join(" · ");
@@ -121,68 +189,7 @@ export const InsightArticle = ({ insight }: InsightArticleProps) => {
           Written by AI from the sources below. It is general information, not
           medical advice.
         </p>
-        <InsightClaims
-          title="Highlights"
-          claims={insight.highlights}
-          numbered={numbered}
-          bullets
-        />
-        <InsightClaims
-          title="Summary"
-          claims={insight.summary}
-          numbered={numbered}
-        />
-        {insight.limitations.length > 0 && (
-          <InsightClaims
-            title="What to keep in mind"
-            claims={insight.limitations}
-            numbered={numbered}
-            bullets
-          />
-        )}
-        <section className="mt-9">
-          <h2 className={SECTION_TITLE}>Sources</h2>
-          <ol className="mt-3 divide-y divide-cloud rounded-2xl border border-cloud">
-            {insight.sources.map((source, index) => (
-              <li
-                key={index}
-                id={`source-${index + 1}`}
-                className="flex gap-3 px-4 py-3 text-base text-text-body"
-              >
-                {numbered && (
-                  <span className="font-semibold text-midnight">
-                    {index + 1}
-                  </span>
-                )}
-                <span className="min-w-0 break-words">
-                  {source.url ? (
-                    <a
-                      href={source.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-semibold text-violet underline underline-offset-2"
-                    >
-                      {source.title || source.name}
-                    </a>
-                  ) : (
-                    <span className="font-semibold text-midnight">
-                      {source.title || source.name}
-                    </span>
-                  )}
-                  <span className="block text-sm">
-                    {[
-                      source.name,
-                      source.credit !== source.name && source.credit,
-                      source.publishedAt && formatDate(source.publishedAt),
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <InsightText insight={insight} />
         <section className="mt-12 rounded-2xl bg-lavender px-5 py-8 text-center">
           <h2 className="text-2xl font-semibold tracking-[-0.02em] text-midnight">
             Get Kaizen Health
